@@ -2,6 +2,8 @@ package View;
 import javax.swing.*;
 import java.awt.*;
 import Controler.*;
+import Model.Car;
+import Model.DrawPanel;
 
 /**
  * This class represents the full view of the MVC pattern of your car simulator.
