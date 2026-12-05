@@ -1,7 +1,7 @@
 package Controler;
 
 import Model.Car;
-import Model.CarFactory;
+import Model.Garage;
 import View.CarView;
 
 import javax.swing.*;
@@ -13,16 +13,15 @@ import javax.swing.*;
  */
 
 public class CarController implements TimerListener {
-    // The delay (ms) corresponds to 20 updates/second (hz)
-    private final int delay = 50;
+
 
     // The frame that represents this instance View of the MVC pattern
     public CarView frame;
+    private final Garage onlyGarage;
 
-    Garage cars = new CarFactory();
 
-    public void startTimer() {
-        this.timer.start();
+    public CarController(Garage garage) {
+        this.onlyGarage = garage;
     }
 
 
@@ -33,7 +32,7 @@ public class CarController implements TimerListener {
     void gas(int amount) {
 
         double gas = ((double) amount) / 100;
-        for (Car car : cars) {
+        for (Car car : onlyGarage.getCars()) {
             car.gas(gas);
         }
 
@@ -41,43 +40,43 @@ public class CarController implements TimerListener {
 
     void brake(int amount) {
         double brake = ((double) amount) / 100;
-        for (Car car : cars) {
+        for (Car car : onlyGarage.getCars()) {
             car.brake(brake);
         }
     }
 
     void turnLeft() {
-        for (Car car : cars) {
+        for (Car car : onlyGarage.getCars()) {
             car.turnLeft();
         }
     }
 
     void turnRight() {
-        for (Car car : cars) {
+        for (Car car : onlyGarage.getCars()) {
             car.turnRight();
         }
     }
 
     void startAllCars() {
-        for (Car car : cars) {
+        for (Car car : onlyGarage.getCars()) {
             car.startEngine();
         }
     }
 
     void stopAllCars() {
-        for (Car car : cars) {
+        for (Car car : onlyGarage.getCars()) {
             car.stopEngine();
         }
     }
 
     void turboOn() {
-        for (Car car : cars) {
+        for (Car car : onlyGarage.getCars()) {
             car.setTurboOn();
         }
     }
 
     void tuboOff() {
-        for (Car car : cars) {
+        for (Car car : onlyGarage.getCars()) {
             car.setTurboOff();
         }
     }
