@@ -23,8 +23,12 @@ public class Garage  {
         return car;
     }
 
+    public boolean removeCar(){
+        return true;
+    }
+
     public boolean removeCar(Car car) {
-        if (!cars.contains(car) || !carFactory.removeCar()) {
+        if (!cars.contains(car) || !removeCar()) {
             return false;
         }
         return cars.remove(car);

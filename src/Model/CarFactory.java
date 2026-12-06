@@ -11,8 +11,5 @@ public class CarFactory {
                 
     }
 
-    public boolean removeCar(){    
-        return true;
-    }
 
 }
