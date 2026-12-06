@@ -4,12 +4,17 @@ import Model.Car;
 import Model.Garage;
 import View.CarView;
 
-import javax.swing.*;
+import java.awt.event.ActionEvent;
 
 /*
  * This class represents the Controller part in the MVC pattern.
  * Its responsibilities are to listen to the View and responds in a appropriate manner by
  * modifying the model state and the updating the view.
+ *
+ * responsiblities :
+ * - take input and tell timeListner to send update signale
+ * - tell Listner if list cars has changed
+ *
  */
 
 public class CarController implements TimerListener {
@@ -19,65 +24,98 @@ public class CarController implements TimerListener {
     public CarView frame;
     private final Garage onlyGarage;
 
+    public Garage getOnlyGarage() {
+        return onlyGarage;
+    }
 
     public CarController(Garage garage) {
         this.onlyGarage = garage;
     }
 
 
+
     /* Each step, the TimerListener moves all cars in the list and tells the
-     * view to update its images. TODO Change this method to your needs.
+     * view to update its images.
+     * TODO Change this method to your needs.
      */
 
-    void gas(int amount) {
-
+    public void gasPressed(int amount) {
         double gas = ((double) amount) / 100;
         for (Car car : onlyGarage.getCars()) {
             car.gas(gas);
         }
-
     }
 
-    void brake(int amount) {
+    public void brake(int amount) {
         double brake = ((double) amount) / 100;
         for (Car car : onlyGarage.getCars()) {
             car.brake(brake);
         }
     }
 
-    void turnLeft() {
+    public void turnLeftPressed() {
         for (Car car : onlyGarage.getCars()) {
             car.turnLeft();
         }
     }
 
-    void turnRight() {
+    public void turnRightPressed() {
         for (Car car : onlyGarage.getCars()) {
             car.turnRight();
         }
     }
 
-    void startAllCars() {
+    public void startAllCarsPressed() {
         for (Car car : onlyGarage.getCars()) {
             car.startEngine();
         }
     }
 
-    void stopAllCars() {
+    public void stopAllCarsPressed() {
         for (Car car : onlyGarage.getCars()) {
             car.stopEngine();
         }
     }
 
-    void turboOn() {
+    public void turboOnPressed() {
         for (Car car : onlyGarage.getCars()) {
             car.setTurboOn();
         }
     }
 
-    void tuboOff() {
+    public void tuboOffPressed() {
         for (Car car : onlyGarage.getCars()) {
             car.setTurboOff();
         }
+    }
+
+    //TODO connect those.
+    public void addCarPressed() {
+        for (Car car : onlyGarage.getCars()) {
+            onlyGarage.addCar();
+        }
+    }
+    public void removeCarPressed() {
+        for (Car car : onlyGarage.getCars()) {
+            onlyGarage.removeCar();
+        }
+    }
+
+
+    //TODO Change Timer actions.
+
+    @Override
+    public void startTimer() {
+
+    }
+
+    @Override
+    public void stopTimer() {
+
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        TimerListener.super.actionPerformed(e);
     }
 }
