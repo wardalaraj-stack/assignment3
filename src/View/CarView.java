@@ -3,14 +3,13 @@ import javax.swing.*;
 import java.awt.*;
 import Controler.*;
 import Model.Car;
-import Model.DrawPanel;
 
 /**
  * This class represents the full view of the MVC pattern of your car simulator.
  * It initializes with being center on the screen and attaching its controller in its state.
  * It communicates with the Controller by calling its methods when an action fires in
  * its components.
- * TODO: Write more actionListeners and wire the rest of the buttons
+ * TODO: Write more actionListeners and wire the rest of the buttons- doene???
  **/
 
 public class CarView extends JFrame {
@@ -18,7 +17,7 @@ public class CarView extends JFrame {
     public static final int Y = 800;
 
     // The controller member
-    CarController carC;
+    CarController mainController;
 
     DrawPanel drawPanel = new DrawPanel(X, Y-240);
 
@@ -35,8 +34,9 @@ public class CarView extends JFrame {
     JButton rightButton = new JButton("→ Turn right →");
     JButton turboOnButton = new JButton("Saab Turbo on");
     JButton turboOffButton = new JButton("Saab Turbo off");
-    JButton addCar = new JButton("Add Car");
-    JButton removeCar = new JButton("Remove Car");
+    // added for ass.3
+    JButton addCarButton = new JButton("Add Car");
+    JButton removeCarButton = new JButton("Remove Car");
 
 
     JButton startButton = new JButton("Start all cars");
@@ -44,9 +44,9 @@ public class CarView extends JFrame {
 
     // Constructor
     public CarView(String framename, CarController cc) {
-        this.carC = cc;
+        this.mainController = cc;
         initComponents(framename);
-        for(Car car : carC.cars){
+        for(Car car : cc.getOnlyGarage().getCars()){
             drawPanel.carPointList.add(new Point(0, 0));
             drawPanel.carNames.add(car.getModelName());
         }
@@ -87,8 +87,8 @@ public class CarView extends JFrame {
         controlPanel.add(rightButton, 5);
 
         // added two buttons
-        controlPanel.add(addCar, 6);
-        controlPanel.add(removeCar,7);
+        controlPanel.add(addCarButton, 6);
+        controlPanel.add(removeCarButton,7);
 
 
         controlPanel.setPreferredSize(new Dimension((X/2)+4, 200));
@@ -107,36 +107,38 @@ public class CarView extends JFrame {
         this.add(stopButton);
 
         gasButton.addActionListener(e -> {
-            carC.gas(gasAmount);            
+            mainController.gasPressed(gasAmount);;
         });
         leftButton.addActionListener(e -> {
-            carC.turnLeft();
+            mainController.turnLeftPressed();
         });
         rightButton.addActionListener(e -> {
-            carC.turnRight();
+            mainController.turnRightPressed();
         });
         brakeButton.addActionListener(e -> {
-            carC.brake(gasAmount);
+            mainController.brake(gasAmount);
         });
         startButton.addActionListener(e -> {
-            carC.startAllCars();
+            mainController.startAllCarsPressed();
         });
         stopButton.addActionListener(e -> {
-            carC.stopAllCars();
+            mainController.stopAllCarsPressed();
         });
         turboOnButton.addActionListener(e -> {
-            carC.turboOn();
+            mainController.turboOnPressed();
         });
         turboOffButton.addActionListener(e -> {
-            carC.tuboOff();
+            mainController.tuboOffPressed();
         });
 
-        // TODO: Create connectors as necessary
-        turboOffButton.addActionListener(e -> {
+        // TODO: Create connectors as necessary -
+        addCarButton.addActionListener(e -> {
             // add car ;
+            mainController.addCarPressed();
         });
-        turboOffButton.addActionListener(e -> {
+        removeCarButton.addActionListener(e -> {
             // remove car ;
+            mainController.removeCarPressed();
         });
 
 
