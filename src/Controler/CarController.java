@@ -94,7 +94,7 @@ public class CarController implements TimerListener {
     //TODO connect those.
     public void addCarPressed() {
         Random rn = new Random();
-        onlyGarage.addCar(rn.nextInt(0,1));    
+        onlyGarage.addCar(rn.nextInt(0,2));    
     }
     public void removeCarPressed() {
         onlyGarage.removeCar();

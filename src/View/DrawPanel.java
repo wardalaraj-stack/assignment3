@@ -18,7 +18,7 @@ public class DrawPanel extends JPanel {
     // To keep track of a single car's position
     ArrayList<Point> carPointList = new ArrayList<Point>();
     ArrayList<String> carNames = new ArrayList<String>();
-    //ArrayList<BufferedImage> carImages = new ArrayList<BufferedImage>();
+    ArrayList<BufferedImage> carImages = new ArrayList<BufferedImage>();
     //Point volvoPoint = new Point();
     //Point saabPoint = new Point();
     Point carPoint = new Point();
