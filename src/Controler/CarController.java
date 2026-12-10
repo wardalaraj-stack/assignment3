@@ -4,6 +4,8 @@ import Model.Car;
 import Model.Garage;
 import View.CarView;
 
+import java.util.Random;
+import java.util.random.*;
 import java.awt.event.ActionEvent;
 
 /*
@@ -91,14 +93,11 @@ public class CarController implements TimerListener {
 
     //TODO connect those.
     public void addCarPressed() {
-        for (Car car : onlyGarage.getCars()) {
-            onlyGarage.addCar();
-        }
+        Random rn = new Random();
+        onlyGarage.addCar(rn.nextInt(0,1));    
     }
     public void removeCarPressed() {
-        for (Car car : onlyGarage.getCars()) {
-            onlyGarage.removeCar();
-        }
+        onlyGarage.removeCar();
     }
 
 
