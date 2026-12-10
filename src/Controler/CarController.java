@@ -21,10 +21,10 @@ import java.awt.event.ActionEvent;
 
 public class CarController implements TimerListener {
 
-
+    
     // The frame that represents this instance View of the MVC pattern
     public CarView frame;
-    private final Garage onlyGarage;
+    private Garage onlyGarage;
 
     public Garage getOnlyGarage() {
         return onlyGarage;
@@ -33,7 +33,6 @@ public class CarController implements TimerListener {
     public CarController(Garage garage) {
         this.onlyGarage = garage;
     }
-
 
 
     /* Each step, the TimerListener moves all cars in the list and tells the
@@ -116,5 +115,15 @@ public class CarController implements TimerListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         TimerListener.super.actionPerformed(e);
+        for(int i = 0; i < onlyGarage.getCars().size(); i++){
+            Car car = onlyGarage.getCars().get(i);
+            car.move();
+            int x = (int) Math.round(car.getX());
+            int y = (int) Math.round(car.getY());
+            frame.drawPanel.moveit(i, x, y);
+            // repaint() calls the paintComponent method of the panel
+            frame.drawPanel.revalidate();
+            frame.drawPanel.repaint();
+        }
     }
 }

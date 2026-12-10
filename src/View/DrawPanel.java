@@ -26,7 +26,7 @@ public class DrawPanel extends JPanel {
 
     // TODO: Make this general for all cars
     
-    void moveit(int i, int x, int y) {
+    public void moveit(int i, int x, int y) {
         carPointList.get(i).x = x;
         carPointList.get(i).y = y;
     }

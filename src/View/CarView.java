@@ -19,7 +19,7 @@ public class CarView extends JFrame {
     // The controller member
     CarController mainController;
 
-    DrawPanel drawPanel = new DrawPanel(X, Y-240);
+    public DrawPanel drawPanel = new DrawPanel(X, Y-240);
 
     JPanel controlPanel = new JPanel();
 
@@ -82,13 +82,11 @@ public class CarView extends JFrame {
         controlPanel.add(gasButton, 0);
         controlPanel.add(turboOnButton, 1);
         controlPanel.add(brakeButton, 2);
-        controlPanel.add(turboOffButton, 3);
-        controlPanel.add(leftButton, 4);
-        controlPanel.add(rightButton, 5);
-
-        // added two buttons
-        controlPanel.add(addCarButton, 6);
-        controlPanel.add(removeCarButton,7);
+        controlPanel.add(addCarButton, 3); // <-- new button
+        controlPanel.add(turboOffButton, 4);
+        controlPanel.add(leftButton, 5);
+        controlPanel.add(rightButton, 6);        
+        controlPanel.add(removeCarButton,7); // <-- new button
 
 
         controlPanel.setPreferredSize(new Dimension((X/2)+4, 200));

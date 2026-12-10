@@ -6,11 +6,13 @@ import java.util.List;
 
 public class Garage  {
 
-    private List<Car> cars = new ArrayList<>();
+    private static List<Car> cars = new ArrayList<>();
     private final CarFactory carFactory;
+    
 
     public Garage() {
         this(new CarFactory());
+        cars.add(new Saab95(0, 0));
     }
 
     public Garage(CarFactory carFactory) {
@@ -26,11 +28,12 @@ public class Garage  {
     public void removeCar(){
         if(cars.size() > 0){
             cars.removeLast();
+            System.out.println(cars);
         }
     }
 
     public List<Car> getCars() {
-        return Collections.unmodifiableList(cars);
+        return cars;
     }
 
     }
