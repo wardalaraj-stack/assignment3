@@ -16,12 +16,9 @@ public class DrawPanel extends JPanel {
     int imageHeight = 60;
     int imageWidth = 100;
     // To keep track of a single car's position
-    ArrayList<Point> carPointList = new ArrayList<Point>();
-    ArrayList<String> carNames = new ArrayList<String>();
+    public static ArrayList<Point> carPointList = new ArrayList<Point>();
+    public static ArrayList<String> carNames = new ArrayList<String>();
     ArrayList<BufferedImage> carImages = new ArrayList<BufferedImage>();
-    //Point volvoPoint = new Point();
-    //Point saabPoint = new Point();
-    Point carPoint = new Point();
 
 
     // TODO: Make this general for all cars
@@ -72,6 +69,10 @@ public class DrawPanel extends JPanel {
             }
             if(carNames.get(i).equals("Volvo240")){
                 g.drawImage(volvoImage, carPointList.get(i).x, carPointList.get(i).y, null);
+                continue;
+            }
+            if(carNames.size() == 0){
+                g.drawImage(null, i, i, null);
             }
         }
         

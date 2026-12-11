@@ -1,7 +1,6 @@
 package Model;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class Garage  {
@@ -18,9 +17,9 @@ public class Garage  {
         this.carFactory = carFactory;
     }
 
-    public void addCar(int type) {
+    public void addCar() {
         if(cars.size()< 10)
-        cars.add(carFactory.addCar(type));
+        cars.add(carFactory.addCar());
         //System.out.println(cars);
     }
 

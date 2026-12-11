@@ -3,6 +3,7 @@ package Controler;
 import Model.Car;
 import Model.Garage;
 import View.CarView;
+import View.DrawPanel;
 
 import java.util.Random;
 import javax.swing.*;
@@ -43,6 +44,16 @@ public class CarController {
 
     private class TimerListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
+                        if (onlyGarage.getCars().isEmpty()) {
+                if (!DrawPanel.carPointList.isEmpty()) {
+                    DrawPanel.carPointList.removeLast();
+                }
+                if (!DrawPanel.carNames.isEmpty()) {
+                    DrawPanel.carNames.removeLast();
+                }
+                frame.drawPanel.revalidate();
+                frame.drawPanel.repaint();
+            }
             for(int i = 0; i < onlyGarage.getCars().size(); i++){
                 Car car = onlyGarage.getCars().get(i);
                 car.move();               
@@ -116,7 +127,7 @@ public class CarController {
 
     //TODO connect those.
     public void addCarPressed() {
-        onlyGarage.addCar(rn.nextInt(0,2));
+        onlyGarage.addCar();
     }
     public void removeCarPressed() {
         onlyGarage.removeCar();
