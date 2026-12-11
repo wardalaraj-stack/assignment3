@@ -1,11 +1,10 @@
 package Model;
 
-import java.awt.*;
+import java.awt.Color;
 
-public class Volvo240 extends Car{
-
+public class Volvo240 extends Car {
     public final static double trimFactor = 1.25;
-    
+
     public Volvo240(double x, double y) {
         nrDoors = 4;
         setColor(Color.black);
@@ -16,11 +15,11 @@ public class Volvo240 extends Car{
         this.y = y;
         xy_direction_counter = 0;
     }
-     
-    @Override 
+
+    @Override
     public double speedFactor() {
-        return enginePower * 0.01 * trimFactor;
+        double baseFactor = enginePower * 0.01;
+        double finalFactor = baseFactor * trimFactor;
+        return finalFactor;
     }
-
 }
-

@@ -1,157 +1,119 @@
 package View;
+
+import Controler.CarController;
 import javax.swing.*;
 import java.awt.*;
-import Controler.*;
-import Model.Car;
 
-/**
- * This class represents the full view of the MVC pattern of your car simulator.
- * It initializes with being center on the screen and attaching its controller in its state.
- * It communicates with the Controller by calling its methods when an action fires in
- * its components.
- * TODO: Write more actionListeners and wire the rest of the buttons- doene???
- **/
-
+// VIEW: creates the window and sends button requests to the controller.
 public class CarView extends JFrame {
     public static final int X = 800;
     public static final int Y = 800;
+    public static final int DRAW_HEIGHT = Y - 240;
 
-    // The controller member
-    CarController mainController;
+    private final CarController mainController;
+    private final DrawPanel drawPanel;
 
-    DrawPanel drawPanel = new DrawPanel(X, Y-240);
+    // Create the input and buttons. These objects do not move the cars.
+    private final JSpinner gasSpinner;
+    private final JButton gasButton = new JButton("Gas");
+    private final JButton brakeButton = new JButton("Brake");
+    private final JButton leftButton = new JButton("Turn left");
+    private final JButton rightButton = new JButton("Turn right");
+    private final JButton turboOnButton = new JButton("Saab turbo on");
+    private final JButton turboOffButton = new JButton("Saab turbo off");
+    private final JButton addCarButton = new JButton("Add car");
+    private final JButton removeCarButton = new JButton("Remove car");
+    private final JButton startButton = new JButton("Start all");
+    private final JButton stopButton = new JButton("Stop all");
 
-    JPanel controlPanel = new JPanel();
+    public CarView(String title, CarController controller, DrawPanel drawPanel) {
+        this.mainController = controller;
+        this.drawPanel = drawPanel;
+        // Initial value, minimum, maximum, step size.
+        SpinnerNumberModel gasModel = new SpinnerNumberModel(50, 0, 100, 1);
+        gasSpinner = new JSpinner(gasModel);
 
-    JPanel gasPanel = new JPanel();
-    JSpinner gasSpinner;
-    int gasAmount = 50;
-    JLabel gasLabel = new JLabel("Amount of gas");
-
-    JButton gasButton = new JButton("Gas");
-    JButton brakeButton = new JButton("Brake");
-    JButton leftButton = new JButton("← Turn left ←");
-    JButton rightButton = new JButton("→ Turn right →");
-    JButton turboOnButton = new JButton("Saab Turbo on");
-    JButton turboOffButton = new JButton("Saab Turbo off");
-    // added for ass.3
-    JButton addCarButton = new JButton("Add Car");
-    JButton removeCarButton = new JButton("Remove Car");
-
-
-    JButton startButton = new JButton("Start all cars");
-    JButton stopButton = new JButton("Stop all cars");
-
-    // Constructor
-    public CarView(String framename, CarController cc) {
-        this.mainController = cc;
-        initComponents(framename);
-        for(Car car : cc.getOnlyGarage().getCars()){
-            drawPanel.carPointList.add(new Point(0, 0));
-            drawPanel.carNames.add(car.getModelName());
-        }
+        // 1. Arrange the controls. 2. Connect their actions. 3. Show the window.
+        createLayout(title);
+        connectButtons();
+        pack();
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setResizable(false); // Keep the model's movement area fixed.
+        setVisible(true);
     }
 
-    // Sets everything in place and fits everything
-    // TODO: Take a good look and make sure you understand (roughly) how these methods and components work
-    private void initComponents(String title) {
-        this.setTitle(title);
-        this.setPreferredSize(new Dimension(X,Y));
-        this.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
+    private void createLayout(String title) {
+        setTitle(title);
+        setLayout(new BorderLayout());
+        add(drawPanel, BorderLayout.CENTER);
 
-        this.add(drawPanel);
+        // The spinner has its own row so it cannot squeeze the buttons.
+        JPanel gasPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        gasPanel.add(new JLabel("Gas / brake amount (0-100):"));
+        gasSpinner.setPreferredSize(new Dimension(75, 28));
+        gasPanel.add(gasSpinner);
 
-        SpinnerModel spinnerModel =
-                new SpinnerNumberModel(gasAmount, //initial value
-                        0, //min
-                        100, //max
-                        1);//step
-        gasSpinner = new JSpinner(spinnerModel);
-        gasSpinner.addChangeListener(e -> {
-                gasAmount = (int) ((JSpinner)e.getSource()).getValue();
+        // Ten equal-size buttons in two rows, with space between them.
+        JPanel buttons = new JPanel(new GridLayout(2, 5, 6, 6));
+        buttons.setPreferredSize(new Dimension(780, 80));
+        buttons.add(startButton);
+        buttons.add(stopButton);
+        buttons.add(gasButton);
+        buttons.add(brakeButton);
+        buttons.add(addCarButton);
+        buttons.add(leftButton);
+        buttons.add(rightButton);
+        buttons.add(turboOnButton);
+        buttons.add(turboOffButton);
+        buttons.add(removeCarButton);
+
+        JPanel controls = new JPanel(new BorderLayout(0, 6));
+        controls.setBorder(BorderFactory.createEmptyBorder(8, 10, 10, 10));
+        controls.add(gasPanel, BorderLayout.NORTH);
+        controls.add(buttons, BorderLayout.CENTER);
+        add(controls, BorderLayout.SOUTH);
+    }
+
+    // Read the currently selected number only when a button needs it.
+    private int getGasAmount() {
+        return (int) gasSpinner.getValue();
+    }
+
+    private void connectButtons() {
+        // Each listener runs only when its button is pressed.
+        // The controller receives the request; this view does not change the model.
+        gasButton.addActionListener(event -> {
+            int amount = getGasAmount();
+            mainController.gasPressed(amount);
         });
-
-        gasPanel.setLayout(new BorderLayout());
-        gasPanel.add(gasLabel, BorderLayout.PAGE_START);
-        gasPanel.add(gasSpinner, BorderLayout.PAGE_END);
-
-        this.add(gasPanel);
-
-        controlPanel.setLayout(new GridLayout(2,5));    //changed col to 5 from 4
-
-        controlPanel.add(gasButton, 0);
-        controlPanel.add(turboOnButton, 1);
-        controlPanel.add(brakeButton, 2);
-        controlPanel.add(turboOffButton, 3);
-        controlPanel.add(leftButton, 4);
-        controlPanel.add(rightButton, 5);
-
-        // added two buttons
-        controlPanel.add(addCarButton, 6);
-        controlPanel.add(removeCarButton,7);
-
-
-        controlPanel.setPreferredSize(new Dimension((X/2)+4, 200));
-        this.add(controlPanel);
-        controlPanel.setBackground(Color.CYAN);
-
-
-        startButton.setBackground(Color.blue);
-        startButton.setForeground(Color.green);
-        startButton.setPreferredSize(new Dimension(X/5-15,200));
-        this.add(startButton);
-
-        stopButton.setBackground(Color.red);
-        stopButton.setForeground(Color.black);
-        stopButton.setPreferredSize(new Dimension(X/5-15,200));
-        this.add(stopButton);
-
-        gasButton.addActionListener(e -> {
-            mainController.gasPressed(gasAmount);;
+        brakeButton.addActionListener(event -> {
+            int amount = getGasAmount();
+            mainController.brake(amount);
         });
-        leftButton.addActionListener(e -> {
+        leftButton.addActionListener(event -> {
             mainController.turnLeftPressed();
         });
-        rightButton.addActionListener(e -> {
+        rightButton.addActionListener(event -> {
             mainController.turnRightPressed();
         });
-        brakeButton.addActionListener(e -> {
-            mainController.brake(gasAmount);
-        });
-        startButton.addActionListener(e -> {
+        startButton.addActionListener(event -> {
             mainController.startAllCarsPressed();
         });
-        stopButton.addActionListener(e -> {
+        stopButton.addActionListener(event -> {
             mainController.stopAllCarsPressed();
         });
-        turboOnButton.addActionListener(e -> {
+        turboOnButton.addActionListener(event -> {
             mainController.turboOnPressed();
         });
-        turboOffButton.addActionListener(e -> {
+        turboOffButton.addActionListener(event -> {
             mainController.tuboOffPressed();
         });
-
-        // TODO: Create connectors as necessary -
-        addCarButton.addActionListener(e -> {
-            // add car ;
+        addCarButton.addActionListener(event -> {
             mainController.addCarPressed();
         });
-        removeCarButton.addActionListener(e -> {
-            // remove car ;
+        removeCarButton.addActionListener(event -> {
             mainController.removeCarPressed();
         });
-
-
-        // Make the panel layout more compact
-        this.pack();
-
-        // Get the screen resolution
-        Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
-        // Center the frame
-        this.setLocation(dim.width/2-this.getSize().width/2, dim.height/2-this.getSize().height/2);
-        // Make the frame visible
-        this.setVisible(true);
-        // Make sure the frame exits when "x" is pressed
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
 }

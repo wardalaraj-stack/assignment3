@@ -1,121 +1,74 @@
 package Controler;
 
-import Model.Car;
 import Model.Garage;
-import View.CarView;
+import java.util.Random;
 
-import java.awt.event.ActionEvent;
-
-/*
- * This class represents the Controller part in the MVC pattern.
- * Its responsibilities are to listen to the View and responds in a appropriate manner by
- * modifying the model state and the updating the view.
- *
- * responsiblities :
- * - take input and tell timeListner to send update signale
- * - tell Listner if list cars has changed
- *
- */
-
-public class CarController implements TimerListener {
-
-
-    // The frame that represents this instance View of the MVC pattern
-    public CarView frame;
+// The controller receives input and delegates the simulation work to the model.
+// New: no CarView field, DrawPanel access or direct Car loops.
+public class CarController {
     private final Garage onlyGarage;
-
-    public Garage getOnlyGarage() {
-        return onlyGarage;
-    }
+    private final TimerListener timerListener;
+    private final Random random = new Random();
 
     public CarController(Garage garage) {
         this.onlyGarage = garage;
+        // Pass a task to the timer, not a reference to Garage.
+        // The lambda body runs later, once per timer event.
+        timerListener = new TimerListener(() -> {
+            onlyGarage.updateCars();
+        });
     }
 
-
-
-    /* Each step, the TimerListener moves all cars in the list and tells the
-     * view to update its images.
-     * TODO Change this method to your needs.
-     */
-
     public void gasPressed(int amount) {
-        double gas = ((double) amount) / 100;
-        for (Car car : onlyGarage.getCars()) {
-            car.gas(gas);
-        }
+        // Convert GUI values (0-100) to the model's range (0.0-1.0).
+        double gas = amount / 100.0;
+        onlyGarage.gasAll(gas);
     }
 
     public void brake(int amount) {
-        double brake = ((double) amount) / 100;
-        for (Car car : onlyGarage.getCars()) {
-            car.brake(brake);
-        }
+        double brakeAmount = amount / 100.0;
+        onlyGarage.brakeAll(brakeAmount);
     }
 
     public void turnLeftPressed() {
-        for (Car car : onlyGarage.getCars()) {
-            car.turnLeft();
-        }
+        onlyGarage.turnAllLeft();
     }
 
     public void turnRightPressed() {
-        for (Car car : onlyGarage.getCars()) {
-            car.turnRight();
-        }
+        onlyGarage.turnAllRight();
     }
 
     public void startAllCarsPressed() {
-        for (Car car : onlyGarage.getCars()) {
-            car.startEngine();
-        }
+        onlyGarage.startAllCars();
     }
 
     public void stopAllCarsPressed() {
-        for (Car car : onlyGarage.getCars()) {
-            car.stopEngine();
-        }
+        onlyGarage.stopAllCars();
     }
 
     public void turboOnPressed() {
-        for (Car car : onlyGarage.getCars()) {
-            car.setTurboOn();
-        }
+        onlyGarage.turboOn();
     }
 
     public void tuboOffPressed() {
-        for (Car car : onlyGarage.getCars()) {
-            car.setTurboOff();
-        }
+        onlyGarage.turboOff();
     }
 
-    //TODO connect those.
     public void addCarPressed() {
-        for (Car car : onlyGarage.getCars()) {
-            onlyGarage.addCar();
-        }
+        // Keep the latest team's random choice: nextInt(2) returns 0 or 1.
+        int carType = random.nextInt(2);
+        onlyGarage.addCar(carType);
     }
+
     public void removeCarPressed() {
-        for (Car car : onlyGarage.getCars()) {
-            onlyGarage.removeCar();
-        }
+        onlyGarage.removeCar();
     }
 
-
-    //TODO Change Timer actions.
-
-    @Override
     public void startTimer() {
-
+        timerListener.startTimer();
     }
 
-    @Override
     public void stopTimer() {
-
-    }
-
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        TimerListener.super.actionPerformed(e);
+        timerListener.stopTimer();
     }
 }

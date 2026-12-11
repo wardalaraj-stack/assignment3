@@ -1,69 +1,77 @@
 package View;
 
-import java.util.ArrayList;
-import java.awt.*;
+import Model.Car;
+import Model.Garage;
+import Model.GarageObserver;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.io.InputStream;
 import javax.imageio.ImageIO;
-import javax.swing.*;
+import javax.swing.JPanel;
 
-// This panel represents the animated part of the view with the car images.
+// This panel displays the model's current cars. It never changes their state.
+public class DrawPanel extends JPanel implements GarageObserver {
+    public static final int IMAGE_WIDTH = 100;
+    public static final int IMAGE_HEIGHT = 60;
+    private final Garage garage;
+    private final BufferedImage volvoImage;
+    private final BufferedImage saabImage;
 
-public class DrawPanel extends JPanel {
-    // Just a single image, TODO: Generalize
-    BufferedImage volvoImage;
-    BufferedImage saabImage;
-    int imageHeight = 60;
-    int imageWidth = 100;
-    // To keep track of a single car's position
-    ArrayList<Point> carPointList = new ArrayList<Point>();
-    ArrayList<String> carNames = new ArrayList<String>();
-    //ArrayList<BufferedImage> carImages = new ArrayList<BufferedImage>();
-    //Point volvoPoint = new Point();
-    //Point saabPoint = new Point();
-    Point carPoint = new Point();
-
-
-    // TODO: Make this general for all cars
-    
-    void moveit(int i, int x, int y) {
-        carPointList.get(i).x = x;
-        carPointList.get(i).y = y;
+    public DrawPanel(int width, int height, Garage garage) {
+        this.garage = garage;
+        setDoubleBuffered(true);
+        setPreferredSize(new Dimension(width, height));
+        setBackground(Color.green);
+        volvoImage = loadImage("/pics/Volvo240.jpg");
+        saabImage = loadImage("/pics/Saab95.jpg");
     }
 
-    // Initializes the panel and reads the images
-    public DrawPanel(int x, int y) {
-        this.setDoubleBuffered(true);
-        this.setPreferredSize(new Dimension(x, y));
-        this.setBackground(Color.green);
-        // Print an error message in case file is not found with a try/catch block
-        try {
-            // You can remove the "pics" part if running outside of IntelliJ and
-            // everything is in the same folder.
-            // volvoImage = ImageIO.read(new File("Volvo240.jpg"));
-            volvoImage = ImageIO.read(DrawPanel.class.getResourceAsStream("/pics/Volvo240.jpg"));
-            saabImage = ImageIO.read(DrawPanel.class.getResourceAsStream("/pics/Saab95.jpg"));
-        } catch (IOException ex)
-        {
-            ex.printStackTrace();
+    private BufferedImage loadImage(String path) {
+        // New: handle missing resources without crashing the application.
+        try (InputStream stream = DrawPanel.class.getResourceAsStream(path)) {
+            if (stream == null) {
+                System.err.println("Missing image: " + path);
+                return null;
+            }
+            return ImageIO.read(stream);
+        } catch (IOException e) {
+            System.err.println("Could not load image: " + path);
+            return null;
         }
     }
 
-    // This method is called each time the panel updates/refreshes/repaints itself
-    // TODO: Change to suit your needs.
+    // Observer: Garage calls this method when its state changes.
+    @Override
+    public void garageChanged() {
+        repaint();
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
-        super.paintComponent(g);       
-        //g.drawImage(volvoImage, carPoint.x, carPoint.y, null); // see javadoc for more info on the parameters
-        for(int i = 0; i < carPointList.size(); i++){
-            if(carNames.get(i).equals("Saab95")){
-                g.drawImage(saabImage, carPointList.get(i).x, carPointList.get(i).y, null);
-                continue;
+        super.paintComponent(g);
+        // New: read the actual model list instead of keeping separate name/point lists.
+        // Added cars appear and removed cars disappear on the next repaint.
+        for (Car car : garage.getCars()) {
+            int x = (int) Math.round(car.getX());
+            int y = (int) Math.round(car.getY());
+            BufferedImage image = null;
+            if (car.getModelName().equals("Saab95")) {
+                image = saabImage;
+            } else if (car.getModelName().equals("Volvo240")) {
+                image = volvoImage;
             }
-            if(carNames.get(i).equals("Volvo240")){
-                g.drawImage(volvoImage, carPointList.get(i).x, carPointList.get(i).y, null);
+            if (image != null) {
+                g.drawImage(image, x, y, IMAGE_WIDTH, IMAGE_HEIGHT, null);
+            } else {
+                // A visible fallback is useful if an image file is missing.
+                g.setColor(car.getColor());
+                g.fillRect(x, y, IMAGE_WIDTH, IMAGE_HEIGHT);
+                g.setColor(Color.WHITE);
+                g.drawString(car.getModelName(), x + 5, y + 20);
             }
         }
-        
     }
 }

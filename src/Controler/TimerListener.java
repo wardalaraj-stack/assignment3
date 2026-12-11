@@ -2,35 +2,35 @@ package Controler;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.Timer;
 
-public interface TimerListener extends ActionListener {
+// New: turn the previously empty interface into a working timer component.
+// This class only knows when to run a task, not how cars move or how they are drawn.
+public class TimerListener implements ActionListener {
+    private static final int DELAY = 50;
+    private final Timer timer;
+    // The controller supplies a task. This listener does not know Garage.
+    private final Runnable update;
 
-    final int delay = 50;
+    public TimerListener(Runnable update) {
+        // Save the task now; do not execute it until the timer fires.
+        this.update = update;
+        // Register this object as the listener of the Swing timer.
+        timer = new Timer(DELAY, this);
+    }
 
-    // Start timer
-    // change name to changeObserver
-    // read bottons clickt
-    // read time passing
-    // read car list changes
-    //
-    //listners :
-    // car control
-    // tell the listners thatan action has been preformed and they should update
-    //
+    public void startTimer() {
+        timer.start();
+    }
 
-    //TODO code the time starter somhow.
-    public void startTimer();
-    public void stopTimer();
+    public void stopTimer() {
+        timer.stop();
+    }
 
-
-
-    default void actionPerformed(ActionEvent e) {
-
-    // tell listners to updated each delay
-
-
-
-
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        // A Swing timer calls this method approximately every 50 ms.
+        // Execute the saved task once for this timer event.
+        update.run();
     }
 }
-
