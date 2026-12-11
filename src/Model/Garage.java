@@ -12,7 +12,6 @@ public class Garage  {
 
     public Garage() {
         this(new CarFactory());
-        cars.add(new Saab95(0, 0));
     }
 
     public Garage(CarFactory carFactory) {

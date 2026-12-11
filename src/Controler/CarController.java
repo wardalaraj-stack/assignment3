@@ -6,8 +6,6 @@ import View.CarView;
 
 import java.util.Random;
 import javax.swing.*;
-import java.util.Timer;
-import java.util.random.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -30,7 +28,7 @@ public class CarController {
     private final Garage onlyGarage;
     private final int delay = 50;
     private Timer timer = new Timer(delay, new TimerListener());
-
+    private Random rn = new Random();
     public void startTimer() {       
         this.timer.start();
     }
@@ -47,10 +45,11 @@ public class CarController {
         public void actionPerformed(ActionEvent e) {
             for(int i = 0; i < onlyGarage.getCars().size(); i++){
                 Car car = onlyGarage.getCars().get(i);
-                car.move();
+                car.move();               
                 int x = (int) Math.round(car.getX());
                 int y = (int) Math.round(car.getY());
-                frame.drawPanel.moveit(i, x, y);
+                car.collision(frame.X, frame.Y, 100, 60);
+                frame.drawPanel.moveit(i, x, y, onlyGarage.getCars().size(), car.getModelName());
                 // repaint() calls the paintComponent method of the panel
                 frame.drawPanel.revalidate();
                 frame.drawPanel.repaint();
@@ -117,7 +116,6 @@ public class CarController {
 
     //TODO connect those.
     public void addCarPressed() {
-        Random rn = new Random();
         onlyGarage.addCar(rn.nextInt(0,2));
     }
     public void removeCarPressed() {

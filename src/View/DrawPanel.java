@@ -26,9 +26,19 @@ public class DrawPanel extends JPanel {
 
     // TODO: Make this general for all cars
     
-    public void moveit(int i, int x, int y) {
+    public void moveit(int i, int x, int y, int lenghtOfList, String carName) {
+        if(lenghtOfList < carPointList.size()){
+            carPointList.removeLast();
+            carNames.removeLast();
+        }
+        else if(lenghtOfList > carPointList.size()){
+            carPointList.add(new Point(x,y));
+            carNames.add(carName);
+        }
+        else{
         carPointList.get(i).x = x;
         carPointList.get(i).y = y;
+        }
     }
 
     // Initializes the panel and reads the images
