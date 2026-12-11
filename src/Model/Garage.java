@@ -22,13 +22,13 @@ public class Garage  {
     public void addCar(int type) {
         if(cars.size()< 10)
         cars.add(carFactory.addCar(type));
-        System.out.println(cars);
+        //System.out.println(cars);
     }
 
     public void removeCar(){
         if(cars.size() > 0){
             cars.removeLast();
-            System.out.println(cars);
+            //System.out.println(cars);
         }
     }
 

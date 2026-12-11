@@ -5,8 +5,11 @@ import Model.Garage;
 import View.CarView;
 
 import java.util.Random;
+import javax.swing.*;
+import java.util.Timer;
 import java.util.random.*;
 import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 /*
  * This class represents the Controller part in the MVC pattern.
@@ -19,12 +22,18 @@ import java.awt.event.ActionEvent;
  *
  */
 
-public class CarController implements TimerListener {
+public class CarController {
 
-    
+
     // The frame that represents this instance View of the MVC pattern
     public CarView frame;
-    private Garage onlyGarage;
+    private final Garage onlyGarage;
+    private final int delay = 50;
+    private Timer timer = new Timer(delay, new TimerListener());
+
+    public void startTimer() {       
+        this.timer.start();
+    }
 
     public Garage getOnlyGarage() {
         return onlyGarage;
@@ -32,6 +41,22 @@ public class CarController implements TimerListener {
 
     public CarController(Garage garage) {
         this.onlyGarage = garage;
+    }
+
+    private class TimerListener implements ActionListener {
+        public void actionPerformed(ActionEvent e) {
+            for(int i = 0; i < onlyGarage.getCars().size(); i++){
+                Car car = onlyGarage.getCars().get(i);
+                car.move();
+                int x = (int) Math.round(car.getX());
+                int y = (int) Math.round(car.getY());
+                frame.drawPanel.moveit(i, x, y);
+                // repaint() calls the paintComponent method of the panel
+                frame.drawPanel.revalidate();
+                frame.drawPanel.repaint();
+            }
+             
+        }
     }
 
 
@@ -93,7 +118,7 @@ public class CarController implements TimerListener {
     //TODO connect those.
     public void addCarPressed() {
         Random rn = new Random();
-        onlyGarage.addCar(rn.nextInt(0,2));    
+        onlyGarage.addCar(rn.nextInt(0,2));
     }
     public void removeCarPressed() {
         onlyGarage.removeCar();
@@ -102,28 +127,5 @@ public class CarController implements TimerListener {
 
     //TODO Change Timer actions.
 
-    @Override
-    public void startTimer() {
-
-    }
-
-    @Override
-    public void stopTimer() {
-
-    }
-
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        TimerListener.super.actionPerformed(e);
-        for(int i = 0; i < onlyGarage.getCars().size(); i++){
-            Car car = onlyGarage.getCars().get(i);
-            car.move();
-            int x = (int) Math.round(car.getX());
-            int y = (int) Math.round(car.getY());
-            frame.drawPanel.moveit(i, x, y);
-            // repaint() calls the paintComponent method of the panel
-            frame.drawPanel.revalidate();
-            frame.drawPanel.repaint();
-        }
-    }
 }
+
